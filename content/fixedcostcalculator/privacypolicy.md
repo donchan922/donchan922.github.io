@@ -12,12 +12,18 @@ Daiki Tsukudaが提供する「かんたん固定費計算」（以下「本ア�
 
 ## アプリ内購入
 
-購入状況の確認と復元のため、RevenueCatを利用します。RevenueCatは、アプリ内で発行される識別子や購入情報を取り扱います。詳細は[RevenueCatのプライバシーポリシー](https://www.revenuecat.com/privacy)をご確認ください。
+購入状況の確認と復元のため、RevenueCatを利用します。RevenueCatは、アプリ内で発行される識別子や購入情報を取り扱います。
+
+[RevenueCatのプライバシーポリシー](https://www.revenuecat.com/privacy)
 
 ## 広告
 
-本アプリでは、広告配信のためにGoogle AdMobを利用します。広告配信にあたり、端末識別子や広告の表示・操作に関する情報などが取り扱われる場合があります。トラッキングの許可は端末の設定から変更できます。詳細は[Googleの広告に関するポリシー](https://policies.google.com/technologies/ads?hl=ja)をご確認ください。
+本アプリでは、広告配信のためにGoogle AdMobを利用します。広告配信にあたり、端末識別子や広告の表示・操作に関する情報などが取り扱われる場合があります。トラッキングの許可は端末の設定から変更できます。
+
+[Googleの広告に関するポリシー](https://policies.google.com/technologies/ads?hl=ja)
 
 ## お問い合わせ
 
-情報の取り扱いや削除については、[お問い合わせフォーム](https://forms.gle/EWtHrLh641Q6Qvm99)からご連絡ください。
+情報の取り扱いや削除に関するご連絡を受け付けています。
+
+[お問い合わせフォーム](https://forms.gle/EWtHrLh641Q6Qvm99)

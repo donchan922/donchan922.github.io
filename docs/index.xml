@@ -6,7 +6,7 @@
     <description>Recent content on donchan922.com</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ja</language>
-    <lastBuildDate>Tue, 01 Dec 2026 17:03:37 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 17:11:59 +0900</lastBuildDate>
     <atom:link href="https://donchan922.com/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>プライバシーポリシー</title>
@@ -169,9 +169,12 @@ Googleの広告に関するポリシー
       <guid>https://donchan922.com/fixedcostcalculator/privacypolicy/</guid>
       <description>Daiki Tsukudaが提供する「かんたん固定費計算」（以下「本アプリ」）では、利用者の情報を以下のとおり取り扱います。
 登録データ 本アプリに入力した固定費の名前・金額・メモなどは、端末内に保存されます。登録内容はアプリ内で削除できます。
-アプリ内購入 購入状況の確認と復元のため、RevenueCatを利用します。RevenueCatは、アプリ内で発行される識別子や購入情報を取り扱います。詳細はRevenueCatのプライバシーポリシーをご確認ください。
-広告 本アプリでは、広告配信のためにGoogle AdMobを利用します。広告配信にあたり、端末識別子や広告の表示・操作に関する情報などが取り扱われる場合があります。トラッキングの許可は端末の設定から変更できます。詳細はGoogleの広告に関するポリシーをご確認ください。
-お問い合わせ 情報の取り扱いや削除については、お問い合わせフォームからご連絡ください。</description>
+アプリ内購入 購入状況の確認と復元のため、RevenueCatを利用します。RevenueCatは、アプリ内で発行される識別子や購入情報を取り扱います。
+RevenueCatのプライバシーポリシー
+広告 本アプリでは、広告配信のためにGoogle AdMobを利用します。広告配信にあたり、端末識別子や広告の表示・操作に関する情報などが取り扱われる場合があります。トラッキングの許可は端末の設定から変更できます。
+Googleの広告に関するポリシー
+お問い合わせ 情報の取り扱いや削除に関するご連絡を受け付けています。
+お問い合わせフォーム</description>
     </item>
     <item>
       <title>プライバシーポリシー</title>
