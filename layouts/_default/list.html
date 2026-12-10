@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $app := partial "app.html" . }}
+<div class="container">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="{{ "/" | relURL }}">アプリ一覧</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ $app.name | default .Title }}</span>
+  </nav>
+
+  {{- if $app.name }}
+  <section class="app-header">
+    <img class="app-icon app-icon--large" src="{{ $app.icon | relURL }}" alt="" width="96" height="96" draggable="false">
+    <div>
+      <h1 class="app-header__name">{{ $app.name }}</h1>
+      <p class="app-header__desc">{{ $app.description }}</p>
+    </div>
+  </section>
+
+  <div class="store-buttons">
+    {{- with $app.ios }}
+    <a class="store-badge" href="{{ . }}" rel="noopener" target="_blank">
+      <img class="store-badge__img store-badge__img--apple" src="{{ "images/badges/app-store.svg" | relURL }}" alt="App Store からダウンロード" width="120" height="40">
+    </a>
+    {{- end }}
+    {{- with $app.android }}
+    <a class="store-badge" href="{{ . }}" rel="noopener" target="_blank">
+      <img class="store-badge__img store-badge__img--google" src="{{ "images/badges/google-play.png" | relURL }}" alt="Google Play で手に入れよう" width="155" height="60">
+    </a>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <ul class="link-list">
+    <li><a href="{{ $app.contact | default site.Params.contactUrl }}" rel="noopener" target="_blank">お問い合わせ</a></li>
+    {{- with site.GetPage (printf "/%s/terms" .Section) }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+    {{- with site.GetPage (printf "/%s/privacypolicy" .Section) }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

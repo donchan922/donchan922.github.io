@@ -1,0 +1,6 @@
+{{- /* セクション名（content 配下のディレクトリ名）から data/apps.yaml のアプリ情報を返す */ -}}
+{{- $app := dict -}}
+{{- range site.Data.apps -}}
+  {{- if eq .id $.Section -}}{{- $app = . -}}{{- end -}}
+{{- end -}}
+{{- return $app -}}

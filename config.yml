@@ -1,16 +1,22 @@
 baseURL: https://donchan922.com
-title: donchan922.com
-theme: "PaperMod"
+title: Daiki Tsukuda
+languageCode: ja
+defaultContentLanguage: "ja"
 
 frontmatter:
   lastmod:
-    - :fileModTime
+    - lastmod
+    - date
 
-defaultContentLanguage: "ja"
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
+
+disableKinds:
+  - taxonomy
+  - term
+  - rss
 
 minify:
   disableXML: true
@@ -19,11 +25,6 @@ minify:
 publishDir: "docs"
 
 params:
-  env: production
-  description: "👋 Welcome to donchan922.com"
-  profileMode:
-    enabled: true
-    imageUrl: "/images/icon.png"
-    imageTitle: icon
-  hidemeta: true
-  disableScrollToTop: true
+  author: Daiki Tsukuda
+  description: "「こんなのほしい」から、つくっています。だれでも使いやすいアプリをお届けします。"
+  contactUrl: "https://forms.gle/a2u4PAhAijqAC9eo6"

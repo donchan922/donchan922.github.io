@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "ja" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  {{- $app := partial "app.html" . }}
+  {{- $title := site.Title }}
+  {{- $desc := site.Params.description }}
+  {{- if and (eq .Kind "section") $app.name }}
+    {{- $title = printf "%s | %s" $app.name site.Title }}
+    {{- $desc = $app.description }}
+  {{- else if and (eq .Kind "page") $app.name }}
+    {{- $title = printf "%s - %s | %s" .Title $app.name site.Title }}
+    {{- $desc = printf "「%s」の%s" $app.name .Title }}
+  {{- else if eq .Kind "404" }}
+    {{- $title = printf "ページが見つかりません | %s" site.Title }}
+  {{- else if not .IsHome }}
+    {{- $title = printf "%s | %s" .Title site.Title }}
+  {{- end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.ico" | absURL }}">
+  <link rel="apple-touch-icon" href="{{ "images/icon.png" | absURL }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main class="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

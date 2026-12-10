@@ -1,0 +1,64 @@
+# トップページの並び順 = このリストの順番
+# id は content/ 配下のディレクトリ名（URL の /<id>/ になる）
+# description はアプリページと共有プレビューに表示する紹介文
+# contact はアプリ別のお問い合わせフォーム。なければ config.yml の共通フォームを使う
+- id: juststeps
+  name: 今日の歩数
+  description: 今日歩いた歩数を、ひと目で確認
+  icon: /images/juststeps.png
+  contact: https://forms.gle/ohbvykAYFk96ZZKW8
+  ios: https://apple.co/4zxxZ6x
+
+- id: copymemo
+  name: コピーメモ
+  description: よく使う文章を、ワンタップでコピー
+  icon: /images/copymemo.png
+  contact: https://forms.gle/Mxmav1zroYGjp4MM6
+  ios: https://apple.co/49FoIgl
+
+- id: coffeenote
+  name: コーヒーノート
+  description: 飲んだコーヒーを、写真と一緒に記録
+  icon: /images/coffeenote.png
+  contact: https://forms.gle/7AvNWi9BcVBtapHA
+  ios: https://apple.co/3IfB3wV
+
+- id: caloriemanage
+  name: かんたんカロリー管理
+  description: 毎日のカロリーを、かんたんに記録
+  icon: /images/caloriemanage.png
+  contact: https://forms.gle/iM1VqrLXNaha9S8x5
+  ios: https://apple.co/3HZpTfN
+  android: https://play.google.com/store/apps/details?id=com.donchan922.caloriemanage
+
+- id: verticalcalendar
+  name: 縦型カレンダー
+  description: 予定を縦にスクロールして見渡せるカレンダー
+  icon: /images/verticalcalendar.png
+  contact: https://forms.gle/nEiUPdATeqjNxpJc6
+  ios: https://apple.co/48s7QZt
+  android: https://play.google.com/store/apps/details?id=com.donchan922.vertical_calendar
+
+- id: fixedcostcalculator
+  name: かんたん固定費計算
+  description: 毎月の固定費を、まとめて把握
+  icon: /images/fixedcostcalculator.png
+  contact: https://forms.gle/EWtHrLh641Q6Qvm99
+  ios: https://apple.co/3uKoA0h
+  android: https://play.google.com/store/apps/details?id=com.donchan922.fixedcostcalculator
+
+- id: passwordgenerator
+  name: かんたんパスワード生成
+  description: 安全なパスワードを、すぐに作成
+  icon: /images/passwordgenerator.png
+  contact: https://forms.gle/3tWjuadHkco4KBhw8
+  ios: https://apple.co/3xQMSn6
+  android: https://play.google.com/store/apps/details?id=com.donchan922.passwordgenerator
+
+- id: profitcalculator
+  name: かんたん利益計算
+  description: 売値と原価から、利益をすぐに計算
+  icon: /images/profitcalculator.png
+  contact: https://forms.gle/HxqSzBqgaJkrSAs56
+  ios: https://apple.co/49siAs0
+  android: https://play.google.com/store/apps/details?id=com.donchan922.profit_calculator

@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $app := partial "app.html" . }}
+{{- $current := . }}
+<div class="container container--narrow">
+  <a class="doc-app" href="{{ printf "/%s/" .Section | relURL }}">
+    {{- with $app.icon }}<img class="app-icon" src="{{ . | relURL }}" alt="" width="28" height="28" draggable="false">{{ end }}
+    <span>{{ $app.name | default .Section }}</span>
+  </a>
+
+  {{- $docs := slice }}
+  {{- with site.GetPage (printf "/%s/terms" .Section) }}{{ $docs = $docs | append . }}{{ end }}
+  {{- with site.GetPage (printf "/%s/privacypolicy" .Section) }}{{ $docs = $docs | append . }}{{ end }}
+  {{- if gt (len $docs) 1 }}
+  <nav class="doc-tabs" aria-label="規約">
+    {{- range $docs }}
+    <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+
+  <article class="doc">
+    <h1 class="doc__title">{{ .Title }}</h1>
+    <p class="doc__date">最終更新 <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006年1月2日" }}</time></p>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+{{ end }}

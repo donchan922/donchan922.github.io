@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="container">
+  <section class="hero">
+    <h1 class="hero__title">「こんなのほしい」から、<wbr>つくっています。</h1>
+    <p class="hero__lead">だれでも使いやすいアプリをお届けします。</p>
+  </section>
+
+  <section class="apps" aria-label="アプリ一覧">
+    <ul class="app-grid">
+      {{- range site.Data.apps }}
+      <li>
+        <a class="app-card" href="{{ printf "/%s/" .id | relURL }}">
+          <img class="app-icon" src="{{ .icon | relURL }}" alt="" width="72" height="72" loading="lazy" draggable="false">
+          <span class="app-card__name">{{ replace .name "かんたん" "かんたん<wbr>" | safeHTML }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="apps__support">使っていて気になることやご要望があれば、各アプリの「お問い合わせ」からお気軽にご連絡ください。</p>
+  </section>
+</div>
+{{ end }}
