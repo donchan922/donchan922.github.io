@@ -1,7 +1,5 @@
 # donchan922.github.io
 
-[Daiki Tsukuda のアプリ紹介サイト](https://donchan922.com/)。
-
 ## 構成
 
 | パス | 内容 |
