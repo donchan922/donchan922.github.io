@@ -79,6 +79,7 @@ img { max-width: 100%; }
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+.hero .hero__title { font-size: clamp(28px, 6vw, 36px); }
 .hero__lead { color: var(--text-sub); margin: 0; }
 
 .app-grid {
@@ -237,6 +238,8 @@ img { max-width: 100%; }
 
 @media (max-width: 484px) {
   .main { padding-top: 28px; }
+  .main--home { padding-top: 16px; }
+  .hero { margin: 4px 0 24px; }
   .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
   .app-card { padding: 4px; gap: 8px; }
   .app-card .app-icon { width: 60px; height: 60px; }
