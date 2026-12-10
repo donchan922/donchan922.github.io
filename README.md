@@ -1,48 +1,29 @@
 # donchan922.github.io
 
-Daiki Tsukuda のアプリのサイト（https://donchan922.com）。Hugo で作っていて、テーマは使わずに `layouts/` に自作のテンプレートを置いています。
-
-## Requirement
-
-- Hugo >= 0.112.4
+[Daiki Tsukuda のアプリ紹介サイト](https://donchan922.com/)。
 
 ## 構成
 
 | パス | 内容 |
 |---|---|
-| `data/apps.yaml` | アプリの一覧（名前、説明、アイコン、ストアのリンク、お問い合わせフォーム） |
-| `content/<アプリ>/privacypolicy.md`, `terms.md` | プライバシーポリシーと利用規約。URL は `/<アプリ>/privacypolicy/` など |
-| `layouts/` | テンプレート（トップ、アプリページ、規約ページ、404） |
+| `data/apps.yaml` | アプリ情報とトップページの表示順 |
+| `content/<アプリID>/` | `privacypolicy.md` と `terms.md` |
+| `layouts/` | HTMLテンプレート |
 | `assets/css/main.css` | スタイル |
-| `static/` | そのまま公開するファイル（アイコン、ストアのバッジ、`app-ads.txt`、`CNAME`） |
-| `docs/` | ビルド結果。GitHub Pages はここを公開する |
+| `static/` | アイコン、ストアバッジ、`app-ads.txt`、`CNAME` |
+| `docs/` | ビルド結果。GitHub Pages は `main` の `/docs` を公開する |
 
 ## アプリを追加する
 
-1. `static/images/<アプリID>.png` にアイコンを置く。
-2. `data/apps.yaml` に同じIDでアプリを追加し、紹介文とストア・お問い合わせ先のURLを登録する。
-3. プライバシーポリシーと、必要に応じて利用規約を作成する。以下の `myapp` は実際のアプリIDに置き換える。
+1. `data/apps.yaml` に名前、紹介文、アイコン、ストア、お問い合わせ先を登録する。
+2. `static/images/<アプリID>.png` にアイコンを置く。
+3. 同じIDの `content/` 配下にプライバシーポリシーと、必要に応じて利用規約を作成する。
 
-```bash
-hugo new myapp/privacypolicy.md
-hugo new myapp/terms.md
-```
+アプリページの生成には、同じIDのディレクトリに公開対象の文書が少なくとも1つ必要になる。`hugo new` で作成した文書は公開時に `draft: false` にする。
 
-本文とタイトルを編集し、公開する文書は `draft: false` にする。アプリページの生成には、同じIDのディレクトリに公開対象の文書が少なくとも1つ必要。
+## 確認と公開
 
-## ローカルで確認する
+- プレビューは `hugo server --renderToMemory` を起動し、[localhost:1313](http://localhost:1313/) で確認する。
+- 公開用ファイルは `hugo --cleanDestinationDir` で再生成する。変更はソースに加え、生成された `docs/` と一緒にコミットする。
 
-```bash
-hugo server
-```
-
-http://localhost:1313/ で確認できます。
-
-## Deploy
-
-```bash
-hugo --cleanDestinationDir
-git add .
-git commit -m "サイトを更新" -m "Co-Authored-By: Codex <noreply@openai.com>"
-git push origin HEAD
-```
+- 公開時は `main` にプッシュする。
