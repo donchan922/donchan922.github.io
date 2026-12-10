@@ -1,7 +1,7 @@
 ---
 title: "プライバシーポリシー"
 date: 2023-02-08T21:26:41+09:00
-lastmod: 2026-12-10
+lastmod: 2026-12-11
 ---
 
 Daiki Tsukuda（以下「当方」）が提供する「かんたんカロリー管理」（以下「本アプリ」）では、利用者の情報を以下のとおり取り扱います。本ポリシーは、iOS版とAndroid版の両方に適用されます。
@@ -18,7 +18,7 @@ iOS版のプレミアム機能では、食事の日時、食事名、カロリ�
 
 決済は、iOS版ではApple、Android版ではGoogleが処理します。当方およびRevenueCatが、本アプリを通じてクレジットカード番号などの支払い情報を取得することはありません。
 
-購入の確認と復元、利用資格の管理、購入状況の分析のため、RevenueCatを利用します。RevenueCatは、自動生成する匿名の利用者IDや、App StoreまたはGoogle Playでの購入履歴・取引情報を取り扱います。
+購入の確認と復元、利用資格の管理、購入状況の分析のため、RevenueCatを利用します。RevenueCatは、自動生成する匿名の利用者IDや、App StoreまたはGoogle Playでの購入履歴・取引情報、サブスクリプションや無料体験の状態を取り扱います。
 
 [RevenueCatのプライバシーポリシー](https://www.revenuecat.com/privacy)
 
