@@ -43,6 +43,7 @@ img { max-width: 100%; }
 .container--narrow { max-width: 680px; }
 
 .main { flex: 1; padding: 40px 0 64px; }
+.main--home { padding-top: 24px; }
 
 /* header / footer */
 .site-header { border-bottom: 1px solid var(--border); }
@@ -238,7 +239,7 @@ img { max-width: 100%; }
 
 @media (max-width: 484px) {
   .main { padding-top: 28px; }
-  .main--home { padding-top: 16px; }
+  .main--home { padding-top: 24px; }
   .hero { margin: 4px 0 24px; }
   .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
   .app-card { padding: 4px; gap: 8px; }
