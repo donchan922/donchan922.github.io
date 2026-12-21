@@ -6,6 +6,7 @@
   name: 記念日カウント
   description: 大切な日までの日数を、ウィジェットで
   icon: /images/anniversarycountdown.png
+  contact: https://forms.gle/xxuzpm89pTvgu89k7
 
 - id: juststeps
   name: 今日の歩数

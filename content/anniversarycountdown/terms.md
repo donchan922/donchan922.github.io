@@ -45,4 +45,4 @@ Daiki Tsukuda（以下「当方」）が提供する「記念日カウント」�
 
 本アプリに関するご連絡を受け付けています。
 
-[お問い合わせフォーム](https://forms.gle/a2u4PAhAijqAC9eo6)
+[お問い合わせフォーム](https://forms.gle/xxuzpm89pTvgu89k7)
