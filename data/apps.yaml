@@ -3,7 +3,7 @@
 # description はアプリページと共有プレビューに表示する紹介文
 # contact はアプリ別のお問い合わせフォーム。なければ config.yml の共通フォームを使う
 - id: anniversarycountdown
-  name: 記念日カウント
+  name: かんたん記念日カウントダウン
   description: 大切な日までの日数を、ウィジェットで
   icon: /images/anniversarycountdown.png
   contact: https://forms.gle/xxuzpm89pTvgu89k7
