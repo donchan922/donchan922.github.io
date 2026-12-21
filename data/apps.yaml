@@ -2,6 +2,11 @@
 # id は content/ 配下のディレクトリ名（URL の /<id>/ になる）
 # description はアプリページと共有プレビューに表示する紹介文
 # contact はアプリ別のお問い合わせフォーム。なければ config.yml の共通フォームを使う
+- id: anniversarycountdown
+  name: 記念日カウント
+  description: 大切な日までの日数を、ウィジェットで
+  icon: /images/anniversarycountdown.png
+
 - id: juststeps
   name: 今日の歩数
   description: 今日歩いた歩数を、ひと目で確認
