@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふたりの交際歴、当てます</title>
+<meta name="description" content="10個の質問に答えると、付き合った長さを当てます。1分で終わります。">
+<link rel="canonical" href="https://donchan922.com/anniversarycountdown/game/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ふたりの交際歴、当てます">
+<meta property="og:description" content="10個の質問に答えると、付き合った長さを当てます。1分で終わります。">
+<meta property="og:url" content="https://donchan922.com/anniversarycountdown/game/">
+<meta property="og:image" content="https://donchan922.com/anniversarycountdown/game/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<style>
+:root{--sand:#f1e6d8;--rose:#cf5064;--deep:#8e3140;--ink:#3a302b;--pink:#f4ced5;--wine:#7b2d3d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--rose);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button,.btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{min-height:100%;display:flex;flex-direction:column}
+#scene{position:relative;background:var(--sand);padding:16px 20px 0;text-align:center;overflow:hidden;flex:none}
+#scene h1{font-weight:900;font-size:clamp(33px,9vw,50px);line-height:1.2;margin:14px 0 6px}
+#scene .lead{font-size:16px}
+#cal{display:block;width:min(58vw,250px);margin:10px auto 0}
+.home{justify-content:center}.home #scene{flex:1;display:flex;flex-direction:column;align-items:center}.home #cal{margin-top:auto;width:min(74vw,42dvh,340px)}.home #panel{flex:none}
+.home .bit{translate:0 0}
+.quiz #cal{width:min(40vw,170px);margin-top:0}
+.done #cal{width:min(46vw,200px)}
+.quiz h1,.quiz .lead,.done h1,.done .lead{display:none}
+#cal .page{transform-origin:50% 100px}
+#cal .page.flip{animation:flip .38s ease-out}
+@keyframes flip{0%{transform:scaleY(.1)}70%{transform:scaleY(1.05)}100%{transform:none}}
+.bit{position:absolute;width:26px;height:11px;border-radius:9px}
+.home #bits{position:absolute;inset:190px 0 0}
+#bits{position:absolute;inset:0;pointer-events:none}
+#cal,#scene h1,.lead{position:relative}
+.burst .bit{animation:drop 1.1s cubic-bezier(.2,.7,.3,1) backwards}
+@keyframes drop{from{translate:0 -140px;opacity:0}}
+#panel{flex:1;background:var(--rose);color:#fff;padding:24px 20px max(28px,env(safe-area-inset-bottom))}
+#panel>div{max-width:520px;margin:0 auto}
+#panel h2{font-weight:800;font-size:22px;line-height:1.45;text-align:center;margin-bottom:16px;text-wrap:balance;word-break:auto-phrase}
+p,h3{text-wrap:pretty;word-break:auto-phrase}
+.opt{display:grid;gap:10px}
+.opt button,.btn{display:block;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:18px;background:#fff;color:var(--ink);font-weight:800;text-align:center;text-decoration:none;line-height:1.4}
+.opt button{text-align:left}
+.opt button:active,.btn:active{transform:translateY(2px)}
+@media(hover:hover){.opt button:hover,.btn:hover{background:#fff3ec}}
+.opt button[aria-pressed=true]{background:var(--pink)}
+.big{font-size:20px;min-height:64px}
+.link{display:block;margin:14px auto 0;padding:10px 16px;min-height:44px;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.small{font-size:14px;text-align:center;margin-top:14px;color:#fff}
+.said{text-align:center;margin-bottom:20px}
+.said p{font-size:17px}
+.said strong{display:block;font-weight:900;font-size:clamp(42px,13vw,60px);line-height:1.2}
+.card{background:#fff;color:var(--ink);border-radius:24px;padding:20px;margin-top:14px}
+.card h3{margin:0 0 6px;font-weight:800;font-size:19px;line-height:1.45}
+.row{display:flex;gap:10px;margin-top:12px}
+input[type=date]{flex:1;min-height:52px;border:2px solid #dccbb8;border-radius:16px;background:#fff;padding:8px 12px;font-size:17px;-webkit-appearance:none;appearance:none}
+.go{flex:none;width:auto;background:var(--rose);color:#fff}
+@media(hover:hover){.go:hover{background:var(--deep)}}
+.verdict{font-weight:900;font-size:25px;line-height:1.35;color:#b83b50}
+.real{font-weight:900;font-size:34px;line-height:1.3;margin-bottom:8px}.real small{font-size:15px;font-weight:500;white-space:nowrap}
+.err{color:#b02a40;font-weight:800;margin-top:8px}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.share .btn,.tint{background:var(--sand)}
+.share .btn{padding:14px 6px}
+@media(hover:hover){.share .btn:hover,.tint:hover{background:#e8d8c5}}
+.app{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.app svg{width:100%;display:block;filter:drop-shadow(0 4px 10px #7b2d3d33)}
+.wt{font-family:"Hiragino Maru Gothic ProN","HiraMaruProN-W4","M PLUS Rounded 1c",sans-serif;font-weight:700}
+.wn{font-family:ui-rounded,"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:800}
+.name{display:flex;gap:10px;align-items:center;margin:16px 0 12px;font-weight:800;line-height:1.35}
+.app p{word-break:normal;font-size:15px}
+.name{font-size:clamp(14px,4vw,16px)}
+.name img{width:48px;height:48px;border-radius:11px}
+.name span span{display:block;font-weight:500;font-size:14px}
+.dark{background:var(--ink);color:#fff}
+@media(hover:hover){.dark:hover{background:#574a43}}
+dialog{border:0;border-radius:24px;padding:18px;max-width:min(92vw,420px);max-height:94dvh;overflow:auto;background:var(--sand);color:var(--ink);text-align:center}
+dialog::backdrop{background:#3a302bcc}
+dialog img{display:block;width:100%;max-height:66dvh;object-fit:contain;border-radius:14px;margin-bottom:10px;-webkit-touch-callout:default}
+dialog .btn{margin-top:10px}
+[hidden]{display:none!important}
+@media(max-height:700px){#scene h1{margin-top:4px}.home #cal{width:min(56vw,34dvh)}.quiz #cal{width:112px}#panel{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="scene">
+    <div id="bits" aria-hidden="true"></div>
+    <h1>ふたりの交際歴、<br>当てます</h1>
+    <p class="lead">質問10個で、付き合った長さを言い当てます。</p>
+    <svg id="cal" viewBox="0 0 300 268" role="img" aria-label="カレンダー">
+      <g class="page"><path d="M10 90h280v128a50 50 0 0 1-50 50H60a50 50 0 0 1-50-50z" fill="#fff"/>
+      <g id="num" text-anchor="middle" fill="#3a302b" font-weight="900"></g></g>
+      <path d="M60 18h180a50 50 0 0 1 50 50v42H10V68a50 50 0 0 1 50-50z" fill="#cf5064"/>
+      <circle cx="80" cy="18" r="17" fill="#8e3140"/><circle cx="220" cy="18" r="17" fill="#8e3140"/>
+      <g fill="#fff"><ellipse cx="112" cy="64" rx="13" ry="15"/><ellipse cx="188" cy="64" rx="13" ry="15"/></g>
+      <g id="eyes" fill="#3a302b"><circle cx="112" cy="66" r="7"/><circle cx="188" cy="66" r="7"/></g>
+      <path id="mouth" d="M140 80q10 9 20 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <section id="panel"><div id="view" aria-live="polite"></div></section>
+</main>
+<dialog id="dlg" aria-label="結果の画像">
+  <img id="shot" alt="">
+  <p>画像を長押しすると保存できます。</p>
+  <button class="btn" id="close">閉じる</button>
+</dialog>
+<script>
+{
+/* 公開するときに、ゲームのURLをここに入れる。空なら文章だけを共有する */
+const PUBLIC_URL='https://donchan922.com/anniversarycountdown/game/';
+const STORE='https://apps.apple.com/app/apple-store/id6850151662?pt=121296535&ct=webgame&mt=8';
+const ICON='icon.png';
+
+/* 質問: [文, [[答え, その答えがいちばん多そうな交際月数, 結果に出す短い言い方, (それより短い側の幅, 長い側の幅)], ...], 手がかりの強さ]
+   ふだんの様子は「長くても仲良し」がありうるので長い側の幅を広くし、強さも弱めにする。
+   時期が分かる質問（写真を撮ったスマホ、2人の思い出）は強めにする。月数はすべて想定で、実際のデータではない。 */
+const NOW=new Date(),ago=(y,m)=>Math.max(1,(NOW.getFullYear()-y)*12+NOW.getMonth()+1-m);
+const Q=[
+ ['最近のLINE、どんな感じ？',[['ハートや絵文字がたっぷり',4,'ハートたっぷりのLINE'],['その日のできごとを話す',14,'できごとを話すLINE'],['用事だけ。「何時？」「了解」',70,'用事だけのLINE'],['家で話すから、あまりしない',120,'家で話すからLINEはしない']],.5],
+ ['2人の今の暮らしは？',[['別々に暮らしている',7,'別々に暮らす2人',1.2,1.1],['よく泊まりに行く',16,'よく泊まりに行く',1,1],['一緒に暮らしている',38,'一緒に暮らしている',.9,1.1],['結婚している',120,'結婚している2人',.9,2]],1],
+ ['相手の前で、おならは？',[['考えられない',5,'おならは考えられない'],['一度だけ、事故があった',12,'おならの事故は一度だけ'],['笑ってごまかせる',36,'おならは笑ってごまかせる'],['もう何も言われない',110,'おならをしても何も言われない']],.5],
+ ['いちばん古い2人の写真、何で撮った？',[['今使っているスマホ',10,'最初の写真は今のスマホ',1.5,.7],['1つ前のスマホ',42,'最初の写真は1つ前のスマホ',.6,.6],['もっと前のスマホ',105,'最初の写真はずっと前のスマホ',.5,.7],['ガラケーかデジカメ',175,'最初の写真はガラケーかデジカメ',.4,.45]],1],
+ ['お店の会計のとき、2人は？',[['どちらが出すかで、そわそわ',3,'会計でそわそわ'],['交代で出す',16,'会計は交代で'],['2人用のお財布がある',60,'2人用のお財布'],['もう誰のお金か分からない',130,'もう誰のお金か分からない会計']],.6],
+ ['相手の家族とは？',[['まだ何も知らない',3,'相手の家族はまだ知らない',1,.9],['話や写真で知っている',10,'相手の家族は写真で知っている',1,1],['会ってあいさつした',32,'相手の家族にあいさつ済み',1,1.4],['直接連絡を取り合う',110,'相手の家族と直接連絡',1,2]],.7],
+ ['けんかをしたら？',[['まだしたことがない',4,'けんかはまだゼロ'],['長文のLINEを送る',12,'けんかのあとは長文LINE'],['次の日には普通に話す',45,'けんかは次の日に終わる'],['ごはんの時間に自然と終わる',110,'けんかはごはんで終わる']],.5],
+ ['2人の思い出に、いちばん古くからあるのは？',[['どれもまだない',ago(2026,6),'万博もマスクも、2人の思い出にない',2,.5],['大阪・関西万博が話題だった',ago(2025,1),'2人の思い出は万博のころから',.35,.4],['マスクをしてデートした',ago(2021,6),'マスクデートを知っている2人',.3,.5],['タピオカが流行っていた',ago(2018,1),'タピオカのころから一緒',.2,.5],['ガラケーでメールしていた',ago(2012,6),'ガラケーでメールしていた2人',.3,.4]],1],
+ ['「あれ取って」と言われたら？',[['「あれって？」と聞き返す',6,'「あれって？」と聞き返す'],['たまに当たる',15,'「あれ」がたまに当たる'],['だいたい当たる',50,'「あれ」がだいたい当たる'],['言われる前に渡している',130,'言われる前に「あれ」を渡す']],.5],
+ ['記念日はどうしてる？',[['毎月お祝いする',5,'記念日は毎月お祝い'],['年に1回お祝いする',30,'記念日は年に1回'],['思い出したらお祝いする',80,'記念日は思い出したら'],['「あれ、今日だっけ？」',120,'「あれ、今日だっけ？」な記念日']],.5]
+];
+
+/* 当て方: 交際月数ごとに「その答えを選びそうか」を掛け合わせ、真ん中の値を予想にする */
+const GRID=Array.from({length:240},(_,k)=>.5*Math.exp(k*Math.log(1080)/239));
+const PRIOR=GRID.map(m=>Math.exp(-((Math.log(m/30)/1.7)**2)/2));
+const like=(q,o,m)=>{const w=Q[q][1].map(x=>{const d=Math.log(m/x[1]);return Math.exp(-((d/(d<0?x[3]||1.1:x[4]||1.5))**2)/2)+.02});return w[o]/w.reduce((a,b)=>a+b)};
+function guess(ans){
+  const p=GRID.map((m,k)=>ans.reduce((v,o,q)=>v*like(q,o,m)**Q[q][2],PRIOR[k])),sum=p.reduce((a,b)=>a+b);
+  let c=0,months=GRID[0];
+  for(let k=0;k<p.length;k++){c+=p[k]/sum;if(c>=.5){months=GRID[k];break}}
+  const avg=PRIOR.reduce((a,b)=>a+b);
+  const key=ans.map((o,q)=>[(like(q,o,months)/(PRIOR.reduce((v,w,k)=>v+w*like(q,o,GRID[k]),0)/avg))**Q[q][2],Q[q][1][o][2]]).sort((a,b)=>b[0]-a[0])[0][1];
+  return{months,days:Math.max(1,Math.round(months*30.44)),key};
+}
+function span(m){
+  const t=Math.round(m);if(t<1)return'1か月未満';
+  const y=Math.floor(t/12),r=t%12;
+  return y>=10?y+'年':(y?y+'年':'')+(r?r+'か月':'');
+}
+const vibe=m=>m<4?'まだ、いろんなことが初めての2人に見えます。':m<12?'緊張がとけて、楽しいことが増えてきた2人に見えます。':m<36?'気をつかわずに笑い合える2人に見えます。':m<84?'言葉が少なくても伝わる2人に見えます。':'もう家族みたいに息の合う2人に見えます。';
+
+const $=s=>document.querySelector(s),app=$('#app'),view=$('#view');
+let S={at:-1,ans:[],date:''};
+const local=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayNo=s=>{const[y,m,d]=s.split('-').map(Number),n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5)+1};
+/* 付き合った日から今日までを、暦どおりの [年, か月, 日] にする */
+const parts=s=>{
+  const[y,m,d]=s.split('-').map(Number),n=new Date(),ty=n.getFullYear(),tm=n.getMonth(),td=n.getDate(),end=(Y,M)=>new Date(Y,M+1,0).getDate();
+  let t=(ty-y)*12+tm+1-m;if(td<Math.min(d,end(ty,tm)))t--;
+  const base=new Date(y,m-1+t,1),bd=Math.min(d,end(base.getFullYear(),base.getMonth()));
+  return[Math.floor(t/12),t%12,Math.round((Date.UTC(ty,tm,td)-Date.UTC(base.getFullYear(),base.getMonth(),bd))/864e5)];
+};
+const real=s=>{const[y,m]=parts(s);return y||m?(y?y+'年':'')+(m?m+'か月':''):'1か月未満'};
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&dayNo(s)>=1&&dayNo(s)<=36600;
+
+function face(top,n,bottom,mood){
+  const w=String(n).length,size=w<3?112:w<4?96:w<5?78:62;
+  $('#num').innerHTML=(top?`<text x="150" y="137" font-size="22" font-weight="800">${top}</text>`:'')+`<text x="150" y="${top?224:226}" font-size="${size}">${n}</text>`+(bottom?`<text x="150" y="254" font-size="22" font-weight="800">${bottom}</text>`:'');
+  $('#cal').setAttribute('aria-label',`カレンダーに「${top}${n}${bottom}」`);
+  $('#eyes').setAttribute('transform',mood==='think'?'translate(4 -5)':mood==='look'?'translate(0 5)':'');
+  $('#mouth').setAttribute('d',mood==='happy'?'M136 78q14 18 28 0':mood==='think'?'M142 84h16':'M140 80q10 9 20 0');
+  const p=$('#cal .page');p.classList.remove('flip');void p.getBoundingClientRect();p.classList.add('flip');
+}
+const COL=['#cf5064','#4ca2dc','#efb120','#389c86'];
+$('#bits').innerHTML=[[7,16,28],[20,58,-18],[9,82,-32],[86,14,24],[78,48,-34],[91,74,40],[33,8,12],[64,6,-14],[27,34,-20],[72,86,16]].map(([x,y,r],i)=>`<i class="bit" style="left:${x}%;top:${y}%;rotate:${r}deg;background:${COL[i%4]};animation-delay:${i*45}ms"></i>`).join('');
+
+function start(){
+  app.className='home';face('','？','','');
+  view.innerHTML=`<button class="btn big" id="go">はじめる</button><p class="small">1分で終わります。登録はいりません。<br>答えは、どこにも送りません。</p>`;
+  $('#go').onclick=()=>{S={at:0,ans:[],date:''};draw()};
+}
+function quiz(){
+  const i=S.at,[t,o]=Q[i];app.className='quiz';face('あと',10-i,'問','look');
+  view.innerHTML=`<h2 tabindex="-1">${t}</h2><div class="opt">${o.map((x,k)=>`<button data-k="${k}" aria-pressed="${S.ans[i]===k}">${x[0]}</button>`).join('')}</div>${i?'<button class="link" id="back">1つ前にもどる</button>':''}`;
+  let hit=false;
+  view.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    if(hit)return;hit=true;b.setAttribute('aria-pressed','true');S.ans[i]=+b.dataset.k;
+    setTimeout(()=>{S.at=i+1;i===9?think():draw()},170);
+  });
+  if(i)$('#back').onclick=()=>{S.at--;draw()};
+}
+function think(){
+  app.className='quiz';face('','…','','think');
+  view.innerHTML='<h2>うーん、2人は……</h2>';
+  setTimeout(draw,1300);
+}
+/* アプリの小さいウィジェット。アプリのソースの寸法（160pt四方、余白16pt、文字の位置は「下」、表示は「年月日」）をそのまま使う。
+   文字の区切り: DayCounter.swift / 大きさと位置: EventCardView.swift / 絵: EventDesignStyle.swift の HeartArtwork */
+const widget=([y,m,d])=>{
+  const head=y||m?(y?y+'年':'')+(m||(y&&d)?m+'か月':''):String(d+1),tail=y||m?(d?d+'日':''):'日目';
+  const w=t=>[...t].reduce((v,c)=>v+(/\d/.test(c)?.65:1),0),z=Math.min(44,(127-w(tail)*12)/w(head)),base=/\D/.test(head)?140.5:142.5;
+  const heart=(x,y,W,H,o,r=0)=>`<path d="M.5 1C.18 .78 0 .55 0 .3A.25 .25 0 0 1 .5 .28A.25 .25 0 0 1 1 .28C1 .55 .82 .78 .5 1Z" fill="#fff" opacity="${o}" transform="rotate(${r} ${x+W/2} ${y+H/2}) translate(${x} ${y}) scale(${W} ${H})"/>`;
+  return`<svg viewBox="0 0 160 160" role="img" aria-label="付き合って${head}${tail}のウィジェット"><defs><clipPath id="wc"><rect width="160" height="160" rx="24"/></clipPath></defs><g clip-path="url(#wc)"><rect width="160" height="160" fill="#f4cfd6"/>${heart(98,-18,86,80,.8,14)}${heart(-16,122,50,46,.7,-16)}${heart(82,10,12,11.2,.85)}${heart(30,8,9,8.4,.85)}${heart(138,140,14,13,.85)}</g><text class="wt" x="16" y="${base-z*.95-6}" font-size="17" fill="#7a2f3e">付き合って</text><text class="wn" x="16" y="${base}" font-size="${z}" fill="#2b2420">${head}<tspan class="wt" font-size="12">${tail}</tspan></text></svg>`;
+};
+function judge(g,n){
+  const r=Math.log(n/g.days);
+  if(Math.abs(r)<.12)return['ほぼぴったり！','カレンダーの勝ちです。'];
+  if(Math.abs(r)<.4)return['おしい！',r>0?'もう少し長い2人でした。':'もう少し新しい2人でした。'];
+  return r>0?['まさか、そんなに長いとは！','今も初々しく見えるのは、すてきなことです。']:['もっと長い2人かと思いました！','それくらい、息が合って見えます。'];
+}
+const text=g=>`「付き合って${span(g.months)}くらい」と言われました。`+(okDate(S.date)?`本当は${real(S.date)}。`:'')+`\nふたりの交際歴、当てます`+(PUBLIC_URL?'\n'+PUBLIC_URL:'');
+function result(){
+  const g=guess(S.ans),has=okDate(S.date);
+  app.className='done';face('','！','','happy');$('#scene').classList.add('burst');
+  view.innerHTML=`<div class="said"><p>付き合って</p><strong>${span(g.months)}</strong><p>くらい、でしょ？</p></div>
+  <div class="card"><h3>決め手は『${g.key}』</h3><p>${vibe(g.months)}</p></div>
+  <div class="card" id="check"></div>
+  <div class="card"><h3>相手にもやってもらう</h3><p>同じ予想になるか、送って比べてみてください。</p><div class="share"><a class="btn" id="sl">LINE</a><a class="btn" id="st">スレッズ</a><a class="btn" id="sx">X</a></div><button class="btn tint" id="img" style="margin-top:10px">結果の画像を作る</button><button class="btn tint" id="copy" style="margin-top:10px">文章をコピー</button></div>
+  <div class="card" id="ad"></div>
+  <button class="link" id="again">もう一度やる</button><p class="small"><a href="/anniversarycountdown/" style="color:inherit">作った人のアプリとお問い合わせ</a></p>`;
+  const paint=()=>{
+    const n=okDate(S.date)?dayNo(S.date):0;
+    $('#check').innerHTML=n?`<p>本当は、付き合って</p><p class="real">${real(S.date)}<small>（${n.toLocaleString()}日目）</small></p><p class="verdict">${judge(g,n)[0]}</p><p>${judge(g,n)[1]}</p><button class="btn tint" id="redo" style="margin-top:12px">日付を直す</button>`
+      :`<h3><label for="day">当たってた？ 付き合った日で答え合わせ</label></h3><div class="row"><input type="date" id="day" max="${local(new Date())}"><button class="btn go" id="ok">見る</button></div><p class="err" id="err" role="alert" hidden></p>`;
+    $('#ad').innerHTML=`<div class="app">${widget(n?parts(S.date):[Math.floor(Math.round(g.months)/12),Math.round(g.months)%12,0])}<div><h3>${n?'この長さを':'本当の長さを'}ホーム画面に</h3><p>付き合った日を入れて「年月日」を選ぶと、毎日自動で増えていきます。</p></div></div><div class="name"><img src="${ICON}" alt=""><span>かんたん記念日カウントダウン<span>iPhone用アプリ</span></span></div><a class="btn dark" href="${STORE}" target="_blank" rel="noopener">App Storeで見る</a>`;
+    const T=encodeURIComponent(text(g));
+    for(const[i,u]of[['#sl','https://line.me/R/share?text='],['#st','https://www.threads.com/intent/post?text='],['#sx','https://x.com/intent/post?text=']])Object.assign($(i),{href:u+T,target:'_blank',rel:'noopener'});
+    if(n)$('#redo').onclick=()=>{const d=S.date;S.date='';paint();$('#day').value=d;$('#day').focus()};
+    else $('#ok').onclick=()=>{const v=$('#day').value;if(okDate(v)){S.date=v;paint()}else{$('#err').hidden=false;$('#err').textContent=v?'今日までの日付を入れてください。':'付き合った日を選んでください。'}};
+  };
+  paint();
+  $('#again').onclick=()=>{S={at:-1,ans:[],date:''};draw()};
+  $('#copy').onclick=async e=>{const b=e.currentTarget;let ok=true;try{await navigator.clipboard.writeText(text(g))}catch{ok=false}b.textContent=ok?'コピーしました':'コピーできませんでした';setTimeout(()=>b.textContent='文章をコピー',1800)};
+  $('#img').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{$('#shot').src=await poster(g);$('#shot').alt=text(g);$('#dlg').showModal()}finally{b.disabled=false}};
+}
+$('#close').onclick=()=>$('#dlg').close();
+
+async function poster(g){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const n=okDate(S.date)?dayNo(S.date):0,F='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif';
+  const words='ふたりの交際歴、当てます付き合ってくらいでしょ？本当は決め手『』「」日目0123456789年か月未満…'+g.key;
+  try{await Promise.race([Promise.all([900,800,500].map(w=>document.fonts.load(w+' 60px "M PLUS Rounded 1c"',words))),new Promise(r=>setTimeout(r,2500))])}catch{}
+  const put=(s,X,y,z,w,col,max=940)=>{x.fillStyle=col;x.textAlign='center';do{x.font=`${w} ${z}px ${F}`;z-=2}while(x.measureText(s).width>max&&z>24);x.fillText(s,X,y)};
+  x.fillStyle='#f1e6d8';x.fillRect(0,0,1080,1350);x.fillStyle='#cf5064';x.fillRect(0,1130,1080,220);
+  [[90,120,28],[200,330,-18],[80,560,-32],[960,130,24],[880,350,-34],[1000,590,40],[330,70,12],[740,60,-14],[70,860,20],[1010,850,-20]].forEach(([a,b,r],i)=>{x.save();x.translate(a,b);x.rotate(r*Math.PI/180);x.fillStyle=COL[i%4];x.beginPath();x.roundRect(-32,-14,64,28,14);x.fill();x.restore()});
+  put('ふたりの交際歴、当てます',540,180,58,900,'#3a302b');
+  x.fillStyle='#fff';x.beginPath();x.roundRect(150,250,780,730,110);x.fill();
+  x.fillStyle='#cf5064';x.beginPath();x.roundRect(150,250,780,210,[110,110,0,0]);x.fill();
+  x.fillStyle='#8e3140';for(const a of[345,735]){x.beginPath();x.arc(a,250,44,0,7);x.fill()}
+  for(const a of[440,640]){x.fillStyle='#fff';x.beginPath();x.ellipse(a,358,33,38,0,0,7);x.fill();x.fillStyle='#3a302b';x.beginPath();x.arc(a,362,18,0,7);x.fill()}
+  x.strokeStyle='#fff';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(505,396);x.quadraticCurveTo(540,440,575,396);x.stroke();
+  put('付き合って',540,565,48,800,'#3a302b');put(span(g.months),540,745,150,900,'#cf5064',690);put('くらい、でしょ？',540,850,48,800,'#3a302b');
+  if(n)put(`本当は ${real(S.date)}`,540,935,48,900,'#7b2d3d');
+  put(`決め手『${g.key}』`,540,1070,42,800,'#3a302b',980);
+  put(PUBLIC_URL?PUBLIC_URL.replace(/^https?:\/\//,''):'あなたの交際歴も、当てます',540,1262,48,900,'#fff');
+  return c.toDataURL('image/png');
+}
+function draw(){
+  $('#scene').classList.remove('burst');
+  S.at<0?start():S.at<10?quiz():result();
+  scrollTo(0,0);if(S.at>0&&S.at<10)view.querySelector('h2').focus({preventScroll:true});
+}
+draw();
+}
+</script>
+</body>
+</html>
