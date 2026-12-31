@@ -69,6 +69,8 @@ img { max-width: 100%; }
   color: var(--text-sub);
   font-size: 13px;
 }
+.site-footer p { margin: 0; }
+.site-footer__author { font-size: 12px; }
 
 /* home */
 .hero { margin: 16px 0 40px; }
