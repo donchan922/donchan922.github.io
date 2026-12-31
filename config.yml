@@ -27,4 +27,5 @@ publishDir: "docs"
 params:
   author: Daiki Tsukuda
   description: "「こんなのほしい」から、つくっています。だれでも使いやすいアプリをお届けします。"
-  contactUrl: "https://forms.gle/a2u4PAhAijqAC9eo6"
+  # トップページの案内文に出す、お仕事・取材用のフォーム（アプリの問い合わせは data/apps.yaml の contact）
+  workContactUrl: "https://forms.gle/a2u4PAhAijqAC9eo6"

@@ -31,7 +31,9 @@
   {{- end }}
 
   <ul class="link-list">
-    <li><a href="{{ $app.contact | default site.Params.contactUrl }}" rel="noopener" target="_blank">お問い合わせ</a></li>
+    {{- with $app.contact }}
+    <li><a href="{{ . }}" rel="noopener" target="_blank">お問い合わせ</a></li>
+    {{- end }}
     {{- with site.GetPage (printf "/%s/terms" .Section) }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{- end }}

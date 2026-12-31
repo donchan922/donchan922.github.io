@@ -125,6 +125,8 @@ img { max-width: 100%; }
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+.apps__support + .apps__support { margin-top: 4px; }
+.apps__support a { color: inherit; text-underline-offset: 3px; }
 
 /* app page */
 .breadcrumb {
