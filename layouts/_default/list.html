@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{- $app := partial "app.html" . }}
+{{- $suffix := cond (eq site.Language.Lang "ja") "" (printf "-%s" site.Language.Lang) }}
 <div class="container">
-  <nav class="breadcrumb" aria-label="パンくずリスト">
-    <a href="{{ "/" | relURL }}">アプリ一覧</a>
+  <nav class="breadcrumb" aria-label="{{ i18n "breadcrumb" }}">
+    <a href="{{ "/" | relLangURL }}">{{ i18n "appList" }}</a>
     <span aria-hidden="true">/</span>
     <span>{{ $app.name | default .Title }}</span>
   </nav>
@@ -19,12 +20,12 @@
   <div class="store-buttons">
     {{- with $app.ios }}
     <a class="store-badge" href="{{ . }}" rel="noopener" target="_blank">
-      <img class="store-badge__img store-badge__img--apple" src="{{ "images/badges/app-store.svg" | relURL }}" alt="App Store からダウンロード" width="120" height="40">
+      <img class="store-badge__img store-badge__img--apple" src="{{ printf "images/badges/app-store%s.svg" $suffix | relURL }}" alt="{{ i18n "appStoreAlt" }}" width="120" height="40">
     </a>
     {{- end }}
     {{- with $app.android }}
     <a class="store-badge" href="{{ . }}" rel="noopener" target="_blank">
-      <img class="store-badge__img store-badge__img--google" src="{{ "images/badges/google-play.png" | relURL }}" alt="Google Play で手に入れよう" width="155" height="60">
+      <img class="store-badge__img store-badge__img--google" src="{{ printf "images/badges/google-play%s.png" $suffix | relURL }}" alt="{{ i18n "googlePlayAlt" }}" width="155" height="60">
     </a>
     {{- end }}
   </div>
@@ -32,7 +33,7 @@
 
   <ul class="link-list">
     {{- with $app.contact }}
-    <li><a href="{{ . }}" rel="noopener" target="_blank">お問い合わせ</a></li>
+    <li><a href="{{ . }}" rel="noopener" target="_blank">{{ i18n "contact" }}</a></li>
     {{- end }}
     {{- with site.GetPage (printf "/%s/terms" .Section) }}
     <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

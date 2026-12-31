@@ -1,0 +1,12 @@
+{{- /* data/apps.yaml から、表示中の言語のアプリ一覧を返す（日本語以外は、その言語の項目があるアプリだけ） */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $apps := slice -}}
+{{- range site.Data.apps -}}
+  {{- if eq $lang "ja" -}}
+    {{- $apps = $apps | append . -}}
+  {{- else -}}
+    {{- $app := . -}}
+    {{- with index . $lang -}}{{- $apps = $apps | append (merge $app .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $apps -}}

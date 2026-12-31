@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="container">
     <p class="site-footer__copy">&copy; {{ now.Year }} {{ site.Title }}</p>
-    <p class="site-footer__author">{{ site.Params.author }} が個人で開発しています</p>
+    <p class="site-footer__author">{{ i18n "madeBy" (dict "author" site.Params.author) }}</p>
   </div>
 </footer>

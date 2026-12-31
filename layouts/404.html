@@ -3,5 +3,7 @@
   <h1 class="hero__title">ページが<wbr>見つかりません</h1>
   <p class="hero__lead">URL が変わったか、ページが<wbr>削除された<wbr>可能性があります。</p>
   <a class="button" href="{{ "/" | relURL }}">アプリ一覧へ</a>
+  {{- /* GitHub Pages は /en/ 配下でもこのページを返すため、英語の案内も載せる */}}
+  <p class="not-found__en" lang="en">Page not found. <a href="{{ "/en/" | relURL }}">See all apps in English</a></p>
 </div>
 {{ end }}

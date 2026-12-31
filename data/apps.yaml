@@ -2,12 +2,18 @@
 # id は content/ 配下のディレクトリ名（URL の /<id>/ になる）
 # description はアプリページと共有プレビューに表示する紹介文
 # contact はアプリ別のお問い合わせフォーム
+# en は英語版の表示内容。省略した項目は日本語版と同じ値を使う。en がないアプリは英語版に表示しない
+# （ios は、開いた人の国のストアにつながる国指定なしの URL にする）
 - id: anniversarycountdown
   name: かんたん記念日カウントダウン
   description: 大切な日までの日数を、ウィジェットで
   icon: /images/anniversarycountdown.png
   contact: https://forms.gle/xxuzpm89pTvgu89k7
   ios: https://link.apple/2LvxVN7Zp0
+  en:
+    name: Countdown & Anniversary Widget
+    description: Keep the days until your big day on your Home Screen
+    ios: https://apps.apple.com/app/id6850151662
 
 - id: juststeps
   name: 今日の歩数
@@ -15,6 +21,10 @@
   icon: /images/juststeps.png
   contact: https://forms.gle/ohbvykAYFk96ZZKW8
   ios: https://apple.co/4zxxZ6x
+  en:
+    name: JustSteps
+    description: See today’s steps at a glance
+    ios: https://apps.apple.com/app/id6834265295
 
 - id: copymemo
   name: コピーメモ
@@ -22,6 +32,10 @@
   icon: /images/copymemo.png
   contact: https://forms.gle/Mxmav1zroYGjp4MM6
   ios: https://apple.co/49FoIgl
+  en:
+    name: CopyMemo
+    description: Copy the text you use most in one tap
+    ios: https://apps.apple.com/app/id6477753091
 
 - id: coffeenote
   name: コーヒーノート
@@ -29,6 +43,10 @@
   icon: /images/coffeenote.png
   contact: https://forms.gle/7AvNWiH9BcVBtapHA
   ios: https://apple.co/3IfB3wV
+  en:
+    name: Coffee Note
+    description: Log the coffees you drink, with photos
+    ios: https://apps.apple.com/app/id1668793949
 
 - id: caloriemanage
   name: かんたんカロリー管理
@@ -37,6 +55,10 @@
   contact: https://forms.gle/iM1VqrLXNaha9S8x5
   ios: https://apple.co/3HZpTfN
   android: https://play.google.com/store/apps/details?id=com.donchan922.caloriemanage
+  en:
+    name: Calorie Counter
+    description: Log your daily calories with ease
+    ios: https://apps.apple.com/app/id1607997170
 
 - id: verticalcalendar
   name: 縦型カレンダー
@@ -61,6 +83,10 @@
   contact: https://forms.gle/3tWjuadHkco4KBhw8
   ios: https://apple.co/3xQMSn6
   android: https://play.google.com/store/apps/details?id=com.donchan922.passwordgenerator
+  en:
+    name: Fast Random Password Generator
+    description: Create secure passwords in an instant
+    ios: https://apps.apple.com/app/id1532303743
 
 - id: profitcalculator
   name: かんたん利益計算

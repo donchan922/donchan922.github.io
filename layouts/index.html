@@ -1,23 +1,23 @@
 {{ define "main" }}
 <div class="container">
   <section class="hero">
-    <h1 class="hero__title">「こんなのほしい」から、<wbr>つくっています。</h1>
-    <p class="hero__lead">気になるアプリがあれば、ぜひ使ってみてください。</p>
+    <h1 class="hero__title">{{ i18n "heroTitle" | safeHTML }}</h1>
+    <p class="hero__lead">{{ i18n "heroLead" }}</p>
   </section>
 
-  <section class="apps" aria-label="アプリ一覧">
+  <section class="apps" aria-label="{{ i18n "appList" }}">
     <ul class="app-grid">
-      {{- range site.Data.apps }}
+      {{- range partial "apps.html" . }}
       <li>
-        <a class="app-card" href="{{ printf "/%s/" .id | relURL }}">
+        <a class="app-card" href="{{ printf "/%s/" .id | relLangURL }}">
           <img class="app-icon" src="{{ .icon | relURL }}" alt="" width="72" height="72" loading="lazy" draggable="false">
           <span class="app-card__name">{{ partial "wbr.html" .name }}</span>
         </a>
       </li>
       {{- end }}
     </ul>
-    <p class="apps__support">ご質問やご要望があれば、各アプリの<wbr>「お問い合わせ」から<wbr>お気軽に<wbr>ご連絡ください。</p>
-    <p class="apps__support">お仕事や取材の<wbr>ご連絡は、<a href="{{ site.Params.workContactUrl }}" rel="noopener" target="_blank">こちらのフォーム</a>へ。</p>
+    <p class="apps__support">{{ i18n "support" | safeHTML }}</p>
+    <p class="apps__support">{{ i18n "workContact" (dict "url" site.Params.workContactUrl) | safeHTML }}</p>
   </section>
 </div>
 {{ end }}

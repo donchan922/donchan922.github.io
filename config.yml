@@ -1,7 +1,27 @@
 baseURL: https://donchan922.com
 title: つくだがつくった
-languageCode: ja
 defaultContentLanguage: "ja"
+
+# 日本語は今までどおり / 直下、英語は /en/ 配下に出力する
+languages:
+  ja:
+    languageCode: ja
+    languageName: 日本語
+    weight: 1
+    params:
+      dateFormat: 2006年1月2日
+      ogLocale: ja_JP
+      ogImage: /images/ogp.png
+  en:
+    languageCode: en
+    languageName: English
+    weight: 2
+    title: Made by Tsukuda
+    params:
+      dateFormat: January 2, 2006
+      ogLocale: en_US
+      ogImage: /images/ogp-en.png
+      description: Simple, easy-to-use apps that start with “I wish I had this.”
 
 frontmatter:
   lastmod:

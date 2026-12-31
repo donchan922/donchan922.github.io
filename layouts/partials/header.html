@@ -1,8 +1,16 @@
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__name" href="{{ "/" | relURL }}">
+    <a class="site-header__name" href="{{ "/" | relLangURL }}">
       <img src="{{ "images/icon.png" | relURL }}" alt="" width="32" height="32">
       {{ site.Title }}
     </a>
+    {{- /* 同じページの別言語版へ。翻訳がないページでは、その言語のトップへ移る */}}
+    {{- $page := . }}
+    {{- range where site.Home.AllTranslations "Language.Lang" "ne" site.Language.Lang }}
+    {{- $target := . }}
+    {{- range where $page.Translations "Language.Lang" .Language.Lang }}{{ $target = . }}{{ end }}
+    {{- if eq $page.Kind "404" }}{{ $target = . }}{{ end }}
+    <a class="site-header__lang" href="{{ $target.RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ .Language.LanguageName }}</a>
+    {{- end }}
   </div>
 </header>

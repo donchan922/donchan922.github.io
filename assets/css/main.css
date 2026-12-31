@@ -33,6 +33,8 @@ body {
 
 a { color: var(--accent); }
 img { max-width: 100%; }
+.nowrap { white-space: nowrap; }
+:lang(en) .app-header__desc, :lang(en) .apps__support { text-wrap: balance; }
 
 .container {
   width: 100%;
@@ -62,6 +64,8 @@ img { max-width: 100%; }
   text-decoration: none;
   letter-spacing: 0.01em;
 }
+.site-header__lang { color: var(--text-sub); font-size: 13px; text-underline-offset: 3px; white-space: nowrap; padding: 10px 0; }
+.site-header__lang:hover { color: var(--text); }
 
 .site-footer {
   border-top: 1px solid var(--border);
@@ -211,6 +215,8 @@ img { max-width: 100%; }
 
 .doc__title { font-size: 28px; line-height: 1.4; margin: 0 0 4px; }
 .doc__date { color: var(--text-sub); font-size: 13px; margin: 0 0 32px; }
+.doc__note { color: var(--text-sub); font-size: 13px; margin: -16px 0 32px; }
+.doc__note a { color: inherit; }
 
 .prose { font-size: 15px; overflow-wrap: anywhere; }
 .prose h2 {
@@ -231,6 +237,7 @@ img { max-width: 100%; }
 /* 404 */
 .not-found { padding-top: 24px; }
 .not-found .hero__lead { margin-bottom: 24px; }
+.not-found__en { margin: 32px 0 0; color: var(--text-sub); font-size: 14px; }
 .button {
   display: inline-block;
   padding: 10px 20px;
