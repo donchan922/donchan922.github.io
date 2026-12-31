@@ -11,8 +11,8 @@
   <section class="app-header">
     <img class="app-icon app-icon--large" src="{{ $app.icon | relURL }}" alt="" width="96" height="96" draggable="false">
     <div>
-      <h1 class="app-header__name">{{ $app.name }}</h1>
-      <p class="app-header__desc">{{ $app.description }}</p>
+      <h1 class="app-header__name">{{ partial "wbr.html" $app.name }}</h1>
+      <p class="app-header__desc">{{ partial "wbr.html" $app.description }}</p>
     </div>
   </section>
 

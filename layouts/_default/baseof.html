@@ -29,6 +29,20 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
+  {{- /* アプリのページは正方形のアイコン、それ以外は横長の共通画像を共有プレビューに使う */}}
+  {{- if $app.icon }}
+  <meta property="og:image" content="{{ $app.icon | absURL }}">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="{{ $app.name }}のアイコン">
+  <meta name="twitter:card" content="summary">
+  {{- else }}
+  <meta property="og:image" content="{{ "images/ogp.png" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="「こんなのほしい」から、つくっています。">
+  <meta name="twitter:card" content="summary_large_image">
+  {{- end }}
   {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>

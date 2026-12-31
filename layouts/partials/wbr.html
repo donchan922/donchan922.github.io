@@ -1,0 +1,7 @@
+{{- /* アプリ名や紹介文が単語の途中で折り返さないよう、改行してよい位置に <wbr> を入れる（CSS の word-break: keep-all と組み合わせて使う） */ -}}
+{{- $text := htmlEscape . -}}
+{{- $text = replace $text "かんたん" "かんたん<wbr>" -}}
+{{- $text = replace $text "かんたん<wbr>に" "かんたんに" -}}
+{{- $text = replace $text "カウントダウン" "<wbr>カウントダウン" -}}
+{{- $text = replace $text "見渡せる" "<wbr>見渡せる<wbr>" -}}
+{{- return safeHTML $text -}}
